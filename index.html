@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Us Project</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <main class="page">
+    <div class="paper">
+
+      <p class="eyebrow">PRIVATE PROJECT · 001</p>
+
+      <div class="stamp">FOR YOUR EYES ONLY</div>
+
+      <h1>A little project<br>about us.</h1>
+
+      <p class="intro">
+        A small collection of things, memories, and words
+        that I thought were worth keeping.
+      </p>
+
+      <div class="divider">❦</div>
+
+      <p class="instruction">
+        Before we begin, please proceed with the testing sequence.
+      </p>
+
+      <button id="startButton">
+        Begin testing <span>→</span>
+      </button>
+
+      <!-- FIRST REVEAL -->
+      <div id="reveal" class="hidden">
+
+        <p class="system-label">SYSTEM NOTICE · 001</p>
+
+        <h2>Hold on a second.</h2>
+
+        <p>
+          This project contains materials that are not part
+          of the original testing assignment.
+        </p>
+
+        <p>Are you sure you want to continue?</p>
+
+        <button id="continueButton">
+          Continue anyway <span>→</span>
+        </button>
+
+      </div>
+
+      <!-- VERIFICATION SCREEN -->
+      <div id="verification" class="hidden">
+
+        <p class="system-label">IDENTITY VERIFICATION · 002</p>
+
+        <h2>Let's make sure it's you.</h2>
+
+        <p>
+          Before accessing the contents of this project,
+          please complete the following identification check.
+        </p>
+
+        <label for="testerName">Full name of the assigned tester</label>
+
+        <input
+          type="text"
+          id="testerName"
+          placeholder="Enter your name..."
+          autocomplete="off"
+        >
+
+        <button id="verifyButton">
+          Submit verification <span>→</span>
+        </button>
+
+        <p id="verificationMessage"></p>
+
+      </div>
+
+      <!-- ASSIGNED PROJECT -->
+      <div id="assignedProject" class="hidden">
+
+        <p class="system-label">PROJECT ACCESS · 003</p>
+
+        <h2>Welcome, tester.</h2>
+
+        <p>
+          Your identity has been verified.
+          You may now access the assigned project.
+        </p>
+
+        <div class="project-window">
+
+          <div class="window-header">
+            <span>● ● ●</span>
+            <span>CONFIDENTIAL FILE</span>
+          </div>
+
+          <div class="window-content">
+            <p class="system-label">FILE NO. 001</p>
+
+            <h2>The Us Project</h2>
+
+            <p>
+              A collection of memories, letters, and things
+              that were never really part of the assignment.
+            </p>
+
+            <button id="openProjectButton">
+              Open file <span>→</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- ARCHIVE CONTENTS -->
+        <div id="projectContents" class="hidden">
+
+          <div class="divider">❦</div>
+
+          <p class="system-label">PERSONAL ARCHIVE · 004</p>
+
+          <h2>A collection of us.</h2>
+
+          <p>
+            Four files. A few things I've been meaning to say.
+            Take your time going through them.
+          </p>
+
+          <div class="letter-list">
+
+            <button class="letter-button" data-letter="0">
+              <span>01</span>
+              <span>The Beginning</span>
+              <span>↗</span>
+            </button>
+
+            <button class="letter-button" data-letter="1">
+              <span>02</span>
+              <span>Little Big Things</span>
+              <span>↗</span>
+            </button>
+
+            <button class="letter-button" data-letter="2">
+              <span>03</span>
+              <span>About You</span>
+              <span>↗</span>
+            </button>
+
+            <button class="letter-button" data-letter="3">
+              <span>04</span>
+              <span>Unsent: Words from Me</span>
+              <span>↗</span>
+            </button>
+
+            <button class="letter-button gallery-trigger" id="openGalleryButton">
+              <span>05</span>
+              <span>Captured Moments (Photos)</span>
+              <span>↗</span>
+            </button>
+
+            <button class="letter-button" id="openSoundtrackButton">
+              <span>06</span>
+              <span>A Soundtrack of Us</span>
+              <span>↗</span>
+            </button>
+
+          </div>
+
+          <!-- LETTER READER -->
+          <div id="letterDisplay" class="hidden">
+
+            <div class="letter-top">
+              <p class="system-label" id="letterNumber">FILE 001</p>
+              <button id="backToArchive">← BACK TO ARCHIVE</button>
+            </div>
+
+            <h2 id="letterTitle"></h2>
+
+            <div id="letterBody"></div>
+
+          </div>
+
+          <!-- PINTEREST PHOTO GALLERY -->
+          <div id="galleryDisplay" class="hidden">
+
+            <div class="letter-top">
+              <p class="system-label">FILE 005 · PHOTO ARCHIVE</p>
+              <button id="backFromGallery">← BACK TO ARCHIVE</button>
+            </div>
+
+            <h2 class="gallery-heading">Captured Moments</h2>
+            <p class="gallery-sub">Click any photo to read the story behind it.</p>
+
+            <div id="masonryGrid" class="masonry-grid">
+              <!-- Photos are injected automatically from script.js -->
+            </div>
+
+            <div class="gallery-disclaimer">
+              <span class="disclaimer-tag">OFFICIAL NOTICE</span>
+              <p>We really need to take more pictures. Seriously.</p>
+            </div>
+
+          </div>
+          <!-- END PHOTO GALLERY -->
+
+          <!-- SOUNDTRACK -->
+          <div id="soundtrackDisplay" class="hidden">
+
+            <div class="letter-top">
+              <p class="system-label">FILE 006 · PERSONAL SOUNDTRACK</p>
+              <button id="backFromSoundtrack">← BACK TO ARCHIVE</button>
+            </div>
+
+            <h2 class="gallery-heading">A Soundtrack of Us</h2>
+            <p class="gallery-sub">Some things are easier to say through music.</p>
+
+            <div class="soundtrack-list">
+
+              <iframe src="https://open.spotify.com/embed/track/1cMFYGtNoh5x3hCWrHAVca?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/0PjqDT5SzI91kgzGnylyOd?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/5AnCLGg35ziFOloEnXK4uu?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/6felYQaRrGF1BJsu6AifLs?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/0sqnYgWOw9DMc6jRgkcB2m?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/0GD9U8EM8xcPvuaA50Wzpe?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+              <iframe src="https://open.spotify.com/embed/track/1GqZU8Isnm4Bwx7V3na5tO?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            </div>
+
+          </div>
+          <!-- END SOUNDTRACK -->
+
+        </div>
+        <!-- END PROJECT CONTENTS -->
+
+      </div>
+      <!-- END ASSIGNED PROJECT -->
+
+    </div>
+
+    <footer>
+      MADE WITH LOVE · JUST FOR YOU ♡
+    </footer>
+
+  </main>
+
+  <!-- INSTAGRAM-STYLE PHOTO MODAL -->
+  <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+
+      <div class="modal-image-wrap">
+        <button id="prevPhoto" class="modal-nav prev" aria-label="Previous photo">‹</button>
+        <img id="modalImg" src="" alt="">
+        <button id="nextPhoto" class="modal-nav next" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="modal-info">
+        <p class="system-label" id="modalMeta">PHOTO 001</p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalCaption"></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
